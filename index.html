@@ -15,7 +15,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow-x: hidden;
       text-align: center;
       padding: 20px;
     }
@@ -30,7 +30,6 @@
       40%, 60% { transform: translate3d(8px, -2px, 0) rotate(1.5deg); }
     }
 
-    /* Lecący klapek (grafika SVG) */
     #klapek {
       position: fixed;
       top: 50%;
@@ -106,7 +105,19 @@
     }
 
     h1 { font-size: 1.8rem; margin-bottom: 12px; }
-    p { color: #d1d5db; margin-bottom: 20px; line-height: 1.5; }
+    p { color: #d1d5db; margin-bottom: 16px; line-height: 1.5; }
+
+    .reason-badge {
+      display: none;
+      background: rgba(255, 190, 11, 0.16);
+      border: 1px solid rgba(255, 190, 11, 0.5);
+      color: #ffbe0b;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
 
     button {
       background: #ff0055;
@@ -127,19 +138,31 @@
       margin-top: 28px;
       padding-top: 22px;
       border-top: 1px solid rgba(255,255,255,0.15);
+      text-align: left;
     }
-    .generator h2 { font-size: 1.1rem; margin-bottom: 10px; color: #ffbe0b; }
-    input {
+    .generator h2 { font-size: 1.1rem; margin-bottom: 14px; color: #ffbe0b; text-align: center; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      margin-left: 2px;
+    }
+
+    input, select {
       width: 100%;
       padding: 12px;
       border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(0,0,0,0.3);
+      background: #1a1c29;
       color: #fff;
       font-size: 1rem;
-      margin-bottom: 10px;
-      text-align: center;
+      margin-bottom: 14px;
     }
+    input::placeholder { color: #94a3b8; }
+    select { cursor: pointer; }
+
     #share-box {
       display: none;
       margin-top: 12px;
@@ -149,22 +172,18 @@
       word-break: break-all;
       font-size: 0.85rem;
       color: #8ecae6;
+      text-align: center;
     }
   </style>
 </head>
 <body>
 
-  <!-- Grafika wektorowa klasycznego klapka -->
   <div id="klapek">
     <svg viewBox="0 0 200 200" xmlns="http://w3.org">
       <g transform="rotate(-25 100 100)">
-        <!-- Podeszwa klapka -->
         <path d="M68 18 C92 10, 128 16, 136 46 C144 76, 138 122, 134 156 C130 184, 108 192, 88 188 C68 184, 58 166, 60 138 C62 106, 52 72, 54 44 C56 26, 60 21, 68 18 Z" fill="#1d3557" stroke="#0f1d30" stroke-width="5"/>
-        <!-- Wewnętrzna wkładka -->
         <path d="M72 26 C92 20, 121 25, 128 50 C134 75, 129 118, 126 150 C123 174, 105 181, 89 178 C73 175, 65 160, 67 135 C69 106, 60 74, 62 49 C63 34, 66 28, 72 26 Z" fill="#457b9d"/>
-        <!-- Szeroki pasek na stopę -->
         <path d="M53 62 C78 52, 118 52, 140 64 L137 104 C115 92, 77 92, 55 103 Z" fill="#e63946" stroke="#9b1c26" stroke-width="4" stroke-linejoin="round"/>
-        <!-- Białe sportowe paski na klapku -->
         <path d="M55 72 C78 62, 117 62, 139 73" fill="none" stroke="#f1faee" stroke-width="5" stroke-linecap="round"/>
         <path d="M55 88 C78 78, 116 78, 138 89" fill="none" stroke="#f1faee" stroke-width="5" stroke-linecap="round"/>
       </g>
@@ -176,11 +195,25 @@
   <div class="card">
     <h1 id="headline">Uwaga, leci klapek!</h1>
     <p id="subtext">Ktoś uznał, że przyda Ci się szybki reset ustawień fabrycznych.</p>
+    <div id="reasonDisplay" class="reason-badge"></div>
     <button onclick="throwSlipper()">Rzuć ponownie!</button>
 
     <div class="generator">
-      <h2>Chcesz oddać albo rzucić w kogoś innego?</h2>
-      <input type="text" id="targetName" placeholder="Wpisz imię ofiary (np. Marek)" />
+      <h2>Rzuć klapkiem w kogoś innego</h2>
+
+      <label for="targetName">Kto ma dostać?</label>
+      <input type="text" id="targetName" placeholder="Wpisz imię (np. Marek)" />
+
+      <label for="reasonSelect">Dlaczego dostałeś klapkiem?</label>
+      <select id="reasonSelect">
+        <option value="">-- Wybierz powód (opcjonalnie) --</option>
+        <option value="Za lenistwo">Za lenistwo</option>
+        <option value="Za błędy">Za błędy</option>
+        <option value="Za wszystko">Za wszystko</option>
+        <option value="Bo cię lubię">Bo cię lubię</option>
+        <option value="Bo się nie słuchasz">Bo się nie słuchasz</option>
+      </select>
+
       <button style="background:#3a86ff;" onclick="generateLink()">Wygeneruj link do wysłania</button>
       <div id="share-box"></div>
     </div>
@@ -229,13 +262,22 @@
       }, 430);
     }
 
+    // Odczyt imienia i powodu z linku
     const params = new URLSearchParams(window.location.search);
     const kto = params.get('kto');
+    const powod = params.get('powod');
+
     if (kto && kto.trim() !== '') {
       const cleanName = kto.trim();
       document.title = `${cleanName}, dostałeś klapkiem!`;
       document.getElementById('headline').textContent = `${cleanName}, dostałeś klapkiem!`;
-      document.getElementById('subtext').textContent = `Wirtualny klapek wylądował prosto na ekranie. Zastanów się nad swoim zachowaniem!`;
+      document.getElementById('subtext').textContent = `Wirtualny klapek wylądował prosto na ekranie.`;
+    }
+
+    if (powod && powod.trim() !== '') {
+      const reasonEl = document.getElementById('reasonDisplay');
+      reasonEl.style.display = 'block';
+      reasonEl.textContent = `Powód: ${powod.trim()}`;
     }
 
     window.addEventListener('load', () => {
@@ -244,8 +286,15 @@
 
     function generateLink() {
       const name = document.getElementById('targetName').value.trim();
+      const reason = document.getElementById('reasonSelect').value;
+
+      const urlParams = new URLSearchParams();
+      if (name) urlParams.set('kto', name);
+      if (reason) urlParams.set('powod', reason);
+
       const baseUrl = window.location.origin + window.location.pathname;
-      const finalUrl = name ? `${baseUrl}?kto=${encodeURIComponent(name)}` : baseUrl;
+      const queryString = urlParams.toString();
+      const finalUrl = queryString ? `${baseUrl}?${queryString}` : baseUrl;
 
       const shareBox = document.getElementById('share-box');
       shareBox.style.display = 'block';
