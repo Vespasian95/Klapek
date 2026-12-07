@@ -54,22 +54,10 @@
     }
 
     @keyframes throwSlipper {
-      0% {
-        opacity: 1;
-        transform: translate(-120%, -150%) scale(0.05) rotate(-720deg);
-      }
-      70% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(2.2) rotate(15deg);
-      }
-      85% {
-        opacity: 1;
-        transform: translate(-50%, -48%) scale(1.95) rotate(10deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, 60%) scale(1.7) rotate(35deg);
-      }
+      0% { opacity: 1; transform: translate(-120%, -150%) scale(0.05) rotate(-720deg); }
+      70% { opacity: 1; transform: translate(-50%, -50%) scale(2.2) rotate(15deg); }
+      85% { opacity: 1; transform: translate(-50%, -48%) scale(1.95) rotate(10deg); }
+      100% { opacity: 0; transform: translate(-50%, 60%) scale(1.7) rotate(35deg); }
     }
 
     #splat {
@@ -77,7 +65,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.5);
-      font-size: 3.4rem;
+      font-size: 3.2rem;
       font-weight: 900;
       color: #ffbe0b;
       text-shadow: 0 4px 20px rgba(255, 0, 85, 0.8), 3px 3px 0 #ff0055;
@@ -117,15 +105,9 @@
       filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
     }
 
-    .dance-sombrero {
-      animation: fiestaDance 1.1s ease-in-out infinite alternate;
-    }
-    .dance-poncho {
-      animation: fiestaSway 0.85s ease-in-out infinite alternate;
-    }
-    .dance-maracas {
-      animation: fiestaShake 0.35s ease-in-out infinite alternate;
-    }
+    .dance-sombrero { animation: fiestaDance 1.1s ease-in-out infinite alternate; }
+    .dance-poncho { animation: fiestaSway 0.85s ease-in-out infinite alternate; }
+    .dance-maracas { animation: fiestaShake 0.35s ease-in-out infinite alternate; }
 
     @keyframes fiestaDance {
       0% { transform: translateY(0) rotate(-14deg) scale(0.95); }
@@ -230,61 +212,259 @@
   </style>
 </head>
 <body>
+  <div id="fiesta-layer"></div>
+  <div id="klapek"></div>
+  <div id="splat">PLASK!</div>
 
-  <div id="fiesta-layer">
-    <!-- Sombrero lewa góra -->
-    <div class="fiesta-item dance-sombrero" style="top: 5%; left: 5%;">
-      <svg viewBox="0 0 200 140" xmlns="http://w3.org">
-        <path d="M68 72 C68 25, 132 25, 132 72 Z" fill="#e9c46a" stroke="#8d5b18" stroke-width="4"/>
-        <path d="M72 52 L128 52 L130 66 L70 66 Z" fill="#e63946"/>
-        <ellipse cx="100" cy="84" rx="92" ry="26" fill="#f4a261" stroke="#8d5b18" stroke-width="4"/>
-        <ellipse cx="100" cy="80" rx="84" ry="18" fill="none" stroke="#2a9d8f" stroke-width="5" stroke-dasharray="10 8"/>
-        <path d="M16 92 Q100 116 184 92" fill="none" stroke="#e63946" stroke-width="5" stroke-dasharray="6 10" stroke-linecap="round"/>
-      </svg>
+  <div class="card">
+    <h1 id="headline">Uwaga, leci klapek!</h1>
+    <p id="subtext">Ktoś uznał, że przyda Ci się szybki reset ustawień fabrycznych.</p>
+    <div id="reasonDisplay" class="reason-badge"></div>
+    <button onclick="throwSlipper()">Rzuć ponownie!</button>
+
+    <div class="generator">
+      <h2>Rzuć klapkiem w kogoś innego</h2>
+
+      <label for="targetName">Kto ma dostać?</label>
+      <input type="text" id="targetName" placeholder="Wpisz imię (np. Marek)" />
+
+      <label for="slipperType">Wybierz rodzaj klapka:</label>
+      <select id="slipperType" onchange="updateSlipperPreview()">
+        <option value="klasyczny">Klapek klasyczny</option>
+        <option value="japonka">Japonka</option>
+        <option value="meksykanski">Klapek meksykański</option>
+      </select>
+
+      <label for="reasonSelect">Dlaczego dostałeś klapkiem?</label>
+      <select id="reasonSelect">
+        <option value="">-- Wybierz powód (opcjonalnie) --</option>
+        <option value="Za lenistwo">Za lenistwo</option>
+        <option value="Za błędy">Za błędy</option>
+        <option value="Za wszystko">Za wszystko</option>
+        <option value="Bo cię lubię">Bo cię lubię</option>
+        <option value="Bo się nie słuchasz">Bo się nie słuchasz</option>
+      </select>
+
+      <button style="background:#3a86ff;" onclick="generateLink()">Wygeneruj link do wysłania</button>
+      <div id="share-box"></div>
     </div>
+  </div>
 
-    <!-- Marakasy prawa góra -->
-    <div class="fiesta-item dance-maracas" style="top: 6%; right: 5%;">
-      <svg viewBox="0 0 160 160" xmlns="http://w3.org">
-        <g transform="rotate(-25 60 90)">
-          <rect x="54" y="88" width="12" height="52" rx="5" fill="#d4a373" stroke="#5c3a18" stroke-width="3"/>
-          <ellipse cx="60" cy="56" rx="28" ry="36" fill="#ffbe0b" stroke="#5c3a18" stroke-width="4"/>
-          <path d="M33 52 Q60 66 87 52" fill="none" stroke="#ff0055" stroke-width="7"/>
-          <path d="M35 66 Q60 78 85 66" fill="none" stroke="#06d6a0" stroke-width="6"/>
-        </g>
-        <g transform="rotate(25 100 90)">
-          <rect x="94" y="88" width="12" height="52" rx="5" fill="#d4a373" stroke="#5c3a18" stroke-width="3"/>
-          <ellipse cx="100" cy="56" rx="28" ry="36" fill="#fb5607" stroke="#5c3a18" stroke-width="4"/>
-          <path d="M73 52 Q100 66 127 52" fill="none" stroke="#ffbe0b" stroke-width="7"/>
-          <path d="M75 66 Q100 78 125 66" fill="none" stroke="#3a86ff" stroke-width="6"/>
-        </g>
-      </svg>
-    </div>
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
 
-    <!-- Ponczo lewy dół -->
-    <div class="fiesta-item dance-poncho" style="bottom: 6%; left: 5%;">
-      <svg viewBox="0 0 180 180" xmlns="http://w3.org">
-        <polygon points="90,22 164,126 90,158 16,126" fill="#e63946" stroke="#fff" stroke-width="3"/>
-        <polygon points="90,42 146,120 90,146 34,120" fill="#ffbe0b"/>
-        <polygon points="90,60 128,114 90,134 52,114" fill="#2a9d8f"/>
-        <polygon points="90,76 110,106 90,120 70,106" fill="#264653"/>
-        <ellipse cx="90" cy="68" rx="18" ry="9" fill="#12131c"/>
-        <path d="M16 126 L16 142 M34 134 L34 150 M52 142 L52 158 M70 150 L70 166 M90 158 L90 174 M110 150 L110 166 M128 142 L128 158 M146 134 L146 150 M164 126 L164 142" stroke="#ffbe0b" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-    </div>
+    function createSvg(viewBox) {
+      const s = document.createElementNS(SVG_NS, "svg");
+      s.setAttribute("viewBox", viewBox);
+      return s;
+    }
 
-    <!-- Sombrero prawy dół -->
-    <div class="fiesta-item dance-sombrero" style="bottom: 6%; right: 5%; animation-delay: 0.35s;">
-      <svg viewBox="0 0 200 140" xmlns="http://w3.org">
-        <path d="M68 72 C68 25, 132 25, 132 72 Z" fill="#f4a261" stroke="#7f4f24" stroke-width="4"/>
-        <path d="M72 52 L128 52 L130 66 L70 66 Z" fill="#2a9d8f"/>
-        <ellipse cx="100" cy="84" rx="92" ry="26" fill="#e9c46a" stroke="#7f4f24" stroke-width="4"/>
-        <ellipse cx="100" cy="80" rx="84" ry="18" fill="none" stroke="#e63946" stroke-width="5" stroke-dasharray="10 8"/>
-        <path d="M16 92 Q100 116 184 92" fill="none" stroke="#ffbe0b" stroke-width="5" stroke-dasharray="6 10" stroke-linecap="round"/>
-      </svg>
-    </div>
+    function addEl(parent, tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const k in attrs) el.setAttribute(k, attrs[k]);
+      parent.appendChild(el);
+      return el;
+    }
 
-    <!-- Ponczo środek góra -->
-    <div class="fiesta-item dance-poncho" style="top: 2%; left: 50%; margin-left: -55px; animation-delay: 0.2s;">
-      <svg viewBox="0 0 180 180" xmlns="http://w3.org">
-        <polygon points="90,22 164,126 90,158 16,126" fill="#2a9d8f" stroke="#fff" stroke-width="3"/>
+    function buildSlipperSvg(type) {
+      const svg = createSvg("0 0 200 200");
+      const g = addEl(svg, "g", { transform: "rotate(-25 100 100)" });
+      const sole = "M68 18 C92 10, 128 16, 136 46 C144 76, 138 122, 134 156 C130 184, 108 192, 88 188 C68 184, 58 166, 60 138 C62 106, 52 72, 54 44 C56 26, 60 21, 68 18 Z";
+      const insole = "M72 26 C92 20, 121 25, 128 50 C134 75, 129 118, 126 150 C123 174, 105 181, 89 178 C73 175, 65 160, 67 135 C69 106, 60 74, 62 49 C63 34, 66 28, 72 26 Z";
+
+      if (type === "japonka") {
+        addEl(g, "path", { d: sole, fill: "#00b4d8", stroke: "#0077b6", "stroke-width": "5" });
+        addEl(g, "path", { d: insole, fill: "#90e0ef" });
+        addEl(g, "path", { d: "M58 92 Q96 46 98 44 Q100 46 135 94", fill: "none", stroke: "#ffbe0b", "stroke-width": "11", "stroke-linecap": "round" });
+        addEl(g, "path", { d: "M58 92 Q96 46 98 44 Q100 46 135 94", fill: "none", stroke: "#fb8500", "stroke-width": "5", "stroke-linecap": "round" });
+        addEl(g, "circle", { cx: "98", cy: "45", r: "7", fill: "#d00000" });
+      } else if (type === "meksykanski") {
+        addEl(g, "path", { d: sole, fill: "#6f1d1b", stroke: "#3d0c0b", "stroke-width": "5" });
+        addEl(g, "path", { d: insole, fill: "#e9c46a" });
+        addEl(g, "path", { d: "M53 60 C78 50, 118 50, 140 62 L137 106 C115 94, 77 94, 55 105 Z", fill: "#e63946", stroke: "#7f1d1d", "stroke-width": "4" });
+        addEl(g, "path", { d: "M54 71 C78 61, 117 61, 139 72", fill: "none", stroke: "#ffbe0b", "stroke-width": "6" });
+        addEl(g, "path", { d: "M54 83 C78 73, 117 73, 139 84", fill: "none", stroke: "#2a9d8f", "stroke-width": "6" });
+        addEl(g, "path", { d: "M55 95 C78 85, 116 85, 138 96", fill: "none", stroke: "#f1faee", "stroke-width": "5", "stroke-dasharray": "6 6" });
+      } else {
+        addEl(g, "path", { d: sole, fill: "#1d3557", stroke: "#0f1d30", "stroke-width": "5" });
+        addEl(g, "path", { d: insole, fill: "#457b9d" });
+        addEl(g, "path", { d: "M53 62 C78 52, 118 52, 140 64 L137 104 C115 92, 77 92, 55 103 Z", fill: "#e63946", stroke: "#9b1c26", "stroke-width": "4" });
+        addEl(g, "path", { d: "M55 72 C78 62, 117 62, 139 73", fill: "none", stroke: "#f1faee", "stroke-width": "5", "stroke-linecap": "round" });
+        addEl(g, "path", { d: "M55 88 C78 78, 116 78, 138 89", fill: "none", stroke: "#f1faee", "stroke-width": "5", "stroke-linecap": "round" });
+      }
+      return svg;
+    }
+
+    function buildSombreroSvg(c1, c2) {
+      const svg = createSvg("0 0 200 140");
+      addEl(svg, "path", { d: "M68 72 C68 25, 132 25, 132 72 Z", fill: c1, stroke: "#8d5b18", "stroke-width": "4" });
+      addEl(svg, "path", { d: "M72 52 L128 52 L130 66 L70 66 Z", fill: c2 });
+      addEl(svg, "ellipse", { cx: "100", cy: "84", rx: "92", ry: "26", fill: "#f4a261", stroke: "#8d5b18", "stroke-width": "4" });
+      addEl(svg, "ellipse", { cx: "100", cy: "80", rx: "84", ry: "18", fill: "none", stroke: "#2a9d8f", "stroke-width": "5", "stroke-dasharray": "10 8" });
+      addEl(svg, "path", { d: "M16 92 Q100 116 184 92", fill: "none", stroke: c2, "stroke-width": "5", "stroke-dasharray": "6 10", "stroke-linecap": "round" });
+      return svg;
+    }
+
+    function buildPonchoSvg(c1, c2, c3) {
+      const svg = createSvg("0 0 180 180");
+      addEl(svg, "polygon", { points: "90,22 164,126 90,158 16,126", fill: c1, stroke: "#fff", "stroke-width": "3" });
+      addEl(svg, "polygon", { points: "90,42 146,120 90,146 34,120", fill: c2 });
+      addEl(svg, "polygon", { points: "90,60 128,114 90,134 52,114", fill: c3 });
+      addEl(svg, "ellipse", { cx: "90", cy: "68", rx: "18", ry: "9", fill: "#12131c" });
+      addEl(svg, "path", { d: "M16 126 L16 142 M52 142 L52 158 M90 158 L90 174 M128 142 L128 158 M164 126 L164 142", stroke: "#ffbe0b", "stroke-width": "4", "stroke-linecap": "round" });
+      return svg;
+    }
+
+    function buildMaracasSvg() {
+      const svg = createSvg("0 0 160 160");
+      const g1 = addEl(svg, "g", { transform: "rotate(-25 60 90)" });
+      addEl(g1, "rect", { x: "54", y: "88", width: "12", height: "52", rx: "5", fill: "#d4a373", stroke: "#5c3a18", "stroke-width": "3" });
+      addEl(g1, "ellipse", { cx: "60", cy: "56", rx: "28", ry: "36", fill: "#ffbe0b", stroke: "#5c3a18", "stroke-width": "4" });
+      addEl(g1, "path", { d: "M33 52 Q60 66 87 52", fill: "none", stroke: "#ff0055", "stroke-width": "7" });
+      const g2 = addEl(svg, "g", { transform: "rotate(25 100 90)" });
+      addEl(g2, "rect", { x: "94", y: "88", width: "12", height: "52", rx: "5", fill: "#d4a373", stroke: "#5c3a18", "stroke-width": "3" });
+      addEl(g2, "ellipse", { cx: "100", cy: "56", rx: "28", ry: "36", fill: "#fb5607", stroke: "#5c3a18", "stroke-width": "4" });
+      addEl(g2, "path", { d: "M73 52 Q100 66 127 52", fill: "none", stroke: "#3a86ff", "stroke-width": "7" });
+      return svg;
+    }
+
+    function initFiesta() {
+      const layer = document.getElementById("fiesta-layer");
+      const items = [
+        { cls: "dance-sombrero", style: "top: 5%; left: 5%;", svg: buildSombreroSvg("#e9c46a", "#e63946") },
+        { cls: "dance-maracas", style: "top: 6%; right: 5%;", svg: buildMaracasSvg() },
+        { cls: "dance-poncho", style: "bottom: 6%; left: 5%;", svg: buildPonchoSvg("#e63946", "#ffbe0b", "#2a9d8f") },
+        { cls: "dance-sombrero", style: "bottom: 6%; right: 5%; animation-delay: 0.35s;", svg: buildSombreroSvg("#f4a261", "#2a9d8f") },
+        { cls: "dance-poncho", style: "top: 2%; left: 50%; margin-left: -55px; animation-delay: 0.2s;", svg: buildPonchoSvg("#2a9d8f", "#e63946", "#ffbe0b") },
+        { cls: "dance-maracas", style: "bottom: 2%; left: 50%; margin-left: -55px; animation-delay: 0.15s;", svg: buildMaracasSvg() }
+      ];
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "fiesta-item " + item.cls;
+        div.setAttribute("style", item.style);
+        div.appendChild(item.svg);
+        layer.appendChild(div);
+      });
+    }
+
+    function applySlipperVisuals(type) {
+      const validType = ["klasyczny", "japonka", "meksykanski"].includes(type) ? type : "klasyczny";
+      const container = document.getElementById("klapek");
+      container.innerHTML = "";
+      container.appendChild(buildSlipperSvg(validType));
+
+      const fiesta = document.getElementById("fiesta-layer");
+      const splat = document.getElementById("splat");
+
+      if (validType === "meksykanski") {
+        document.body.classList.add("mexican-mode");
+        fiesta.classList.add("active");
+        splat.textContent = "¡AY CARAMBA! PLASK!";
+      } else {
+        document.body.classList.remove("mexican-mode");
+        fiesta.classList.remove("active");
+        splat.textContent = "PLASK!";
+      }
+    }
+
+    function updateSlipperPreview() {
+      const selected = document.getElementById("slipperType").value;
+      applySlipperVisuals(selected);
+      throwSlipper();
+    }
+
+    function playSlapSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const bufferSize = ctx.sampleRate * 0.18;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.035));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 950;
+        filter.Q.value = 1.2;
+        noise.connect(filter);
+        filter.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function throwSlipper() {
+      const klapek = document.getElementById("klapek");
+      const splat = document.getElementById("splat");
+
+      klapek.classList.remove("fly-hit");
+      splat.classList.remove("show-splat");
+      document.body.classList.remove("shake");
+
+      void klapek.offsetWidth;
+      klapek.classList.add("fly-hit");
+
+      setTimeout(() => {
+        playSlapSound();
+        document.body.classList.add("shake");
+        splat.classList.add("show-splat");
+      }, 430);
+    }
+
+    initFiesta();
+
+    const params = new URLSearchParams(window.location.search);
+    const kto = params.get("kto");
+    const powod = params.get("powod");
+    const typ = params.get("typ");
+
+    if (typ && ["klasyczny", "japonka", "meksykanski"].includes(typ)) {
+      document.getElementById("slipperType").value = typ;
+      applySlipperVisuals(typ);
+    } else {
+      applySlipperVisuals("klasyczny");
+    }
+
+    if (kto && kto.trim() !== "") {
+      const cleanName = kto.trim();
+      document.title = cleanName + ", dostałeś klapkiem!";
+      document.getElementById("headline").textContent = cleanName + ", dostałeś klapkiem!";
+      document.getElementById("subtext").textContent = "Wirtualny klapek wylądował prosto na ekranie.";
+    }
+
+    if (powod && powod.trim() !== "") {
+      const reasonEl = document.getElementById("reasonDisplay");
+      reasonEl.style.display = "block";
+      reasonEl.textContent = "Powód: " + powod.trim();
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(throwSlipper, 250);
+    });
+
+    function generateLink() {
+      const name = document.getElementById("targetName").value.trim();
+      const reason = document.getElementById("reasonSelect").value;
+      const slipper = document.getElementById("slipperType").value;
+
+      const urlParams = new URLSearchParams();
+      if (name) urlParams.set("kto", name);
+      if (slipper && slipper !== "klasyczny") urlParams.set("typ", slipper);
+      if (reason) urlParams.set("powod", reason);
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const queryString = urlParams.toString();
+      const finalUrl = queryString ? baseUrl + "?" + queryString : baseUrl;
+
+      const shareBox = document.getElementById("share-box");
+      shareBox.style.display = "block";
+      shareBox.innerHTML = "Skopiowano do schowka! Wyślij ten link:<br><strong>" + finalUrl + "</strong>";
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(finalUrl);
+      }
+    }
+  </script>
+</body>
+</html>
